@@ -2,6 +2,12 @@ import { useReducer, useRef, useEffect, useCallback, useState } from "react";
 
 const initialState = { count: 0, history: [] };
 
+// Funcion para inicializar el estado leyendo del localStorage
+function init(defaultState) {
+  const savedState = localStorage.getItem("counterState");
+  return savedState ? JSON.parse(savedState) : defaultState;
+}
+
 function reducer(state, action) {
   switch (action.type) {
     case "increment": {
@@ -44,12 +50,18 @@ function reducer(state, action) {
 }
 
 export default function CounterGame() {
-  const [state, dispatch] = useReducer(reducer, initialState);
+  // Pasamos 'init' como tercer argumento a useReducer
+  const [state, dispatch] = useReducer(reducer, initialState, init);
 
   // Nuevo estado para controlar el valor del input
   const [customAmount, setCustomAmount] = useState(1);
 
   const incrementBtnRef = useRef(null);
+
+  //Efecto que guarda el estado en localStorage cada vez que cambia
+  useEffect(() => {
+    localStorage.setItem("counterState", JSON.stringify(state));
+  }, [state]);
 
   useEffect(() => {
     if (incrementBtnRef.current) {
