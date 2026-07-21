@@ -22,6 +22,8 @@ Vamos a construir una aplicación en React que incluya un **contador interactivo
 
 ## Instrucciones para workshop/taller:
 
+## Opción 1: Contador interactivo
+
 ### 1️⃣ **Crear el proyecto con Vite**  
 Ejecuta el siguiente comando para crear un proyecto con React y JavaScript:  
 
@@ -194,7 +196,7 @@ Además, dejamos ejercicios adicionales para reforzar la práctica. ¡Ahora es t
 🔹 **¿Qué te parece este workshop?** Si necesitas cambios o más ejercicios, dime y lo mejoramos. 🚀
 
 
-## Opción 2
+## Opción 2: Gestor de inventario para una tienda de e-commerce
 ¡Buena idea! Vamos a hacer un **gestor de inventario para una tienda de e-commerce** usando los hooks avanzados que hemos aprendido.  
 
 ---
